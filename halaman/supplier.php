@@ -22,7 +22,7 @@ include "layout/header.php";
 
                     <!-- Modal Body -->
                     <div class="modal-body">
-                        <form id="dynamicForm" action="../BackEnd/function.php" method="POST">
+                        <form id="dynamicForm" action="../BackEnd/function" method="POST">
                             <div id="formInputs">
                                 <div class="form-group mb-3 d-flex">
                                     <input type="text" name="name[]" placeholder="Nama Supplier" class="form-control" required>

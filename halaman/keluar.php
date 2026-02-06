@@ -6,9 +6,12 @@ include "layout/header.php";
     <div class="container-fluid">
         <h1 class="mt-4">Data Keluar</h1>
         <!-- Button trigger modal -->
-        <button type="button" style="border-radius: 10px; background-color:red; color:white" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            TAMBAH DATA KELUAR BARANG
-        </button>
+        <?php if (isset($_SESSION['role']) && $_SESSION['role'] != 'user'): ?>
+            <button type="button" style="border-radius: 10px; background-color:red; color:white" class="btn"
+                data-bs-toggle="modal" data-bs-target="#exampleModal">
+                TAMBAH DATA KELUAR BARANG
+            </button>
+        <?php endif; ?>
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-xl"> <!-- Menggunakan kelas modal-xl di sini -->
                 <div class="modal-content">
@@ -20,10 +23,11 @@ include "layout/header.php";
 
                     <!-- Modal Body -->
                     <div class="modal-body">
-                        <form id="dynamicForm" action="../BackEnd/function.php" method="POST">
+                        <form id="dynamicForm" action="../BackEnd/function" method="POST">
                             <!-- Input Tanggal dan  dalam satu baris -->
                             <div class="form-group mb-3 d-flex">
-                                <input type="date" name="tanggal" placeholder="Tanggal Barang Masuk" class="form-control me-2" onclick="this.showPicker()" value="<?= date('Y-m-d'); ?>">
+                                <input type="date" name="tanggal" placeholder="Tanggal Barang Masuk"
+                                    class="form-control me-2" onclick="this.showPicker()" value="<?= date('Y-m-d'); ?>">
 
                                 <!-- <select name="user" class="form-control me-2" required="true">
                                     <option value="" hidden>User atau pengguna</option>
@@ -57,10 +61,12 @@ include "layout/header.php";
 
 
 
-                                    <select name="kodebarang[]" class="form-control me-2 select2" required onchange="fetchBarangData(this)">
+                                    <select name="kodebarang[]" class="form-control me-2 select2" required
+                                        onchange="fetchBarangData(this)">
                                         <option value="" hidden>Nama barang</option>
                                         <?php foreach ($masterBarang as $barang): ?>
-                                            <option value="<?= $barang['kode_barang'] ?>"><?= $barang['kode_barang'] ?></option>
+                                            <option value="<?= $barang['kode_barang'] ?>"><?= $barang['kode_barang'] ?>
+                                            </option>
                                         <?php endforeach; ?>
                                     </select>
 
@@ -85,7 +91,8 @@ include "layout/header.php";
                                     </select>
 
 
-                                    <input type="number" name="jumlah[]" placeholder="Jumlah barang" class="form-control me-2" required>
+                                    <input type="number" name="jumlah[]" placeholder="Jumlah barang"
+                                        class="form-control me-2" required>
 
 
                                 </div>
@@ -97,11 +104,11 @@ include "layout/header.php";
 
                                     // Check jika ada kode barang yang dipilih
                                     if (kodeBarang) {
-                                        // AJAX request untuk mengambil data dari get_barang.php
+                                        // AJAX request untuk mengambil data dari get_barang
                                         var xhr = new XMLHttpRequest();
-                                        xhr.open("POST", "../BackEnd/get_barang.php", true);
+                                        xhr.open("POST", "../BackEnd/get_barang", true);
                                         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-                                        xhr.onreadystatechange = function() {
+                                        xhr.onreadystatechange = function () {
                                             if (xhr.readyState === 4 && xhr.status === 200) {
                                                 var response = JSON.parse(xhr.responseText);
 
@@ -135,7 +142,7 @@ include "layout/header.php";
 
         <script>
             // Tambah Barang
-            document.getElementById('addButton').addEventListener('click', function() {
+            document.getElementById('addButton').addEventListener('click', function () {
                 const formInputs = document.getElementById('formInputs');
                 const newInputGroup = document.createElement('div');
                 newInputGroup.className = 'form-group mb-3 d-flex';
@@ -169,7 +176,7 @@ include "layout/header.php";
             });
 
             // Hapus Item
-            document.querySelector('.btn-danger').addEventListener('click', function() {
+            document.querySelector('.btn-danger').addEventListener('click', function () {
                 const formInputs = document.getElementById('formInputs');
                 const inputGroups = formInputs.getElementsByClassName('form-group mb-3');
 
@@ -182,10 +189,6 @@ include "layout/header.php";
             });
         </script>
 
-        <a href="../export/exportkeluar" style="color: white; text-decoration: none;"> <button style="border-radius: 10px;" class="btn btn-success">
-                Ekspor Dokumen
-            </button></a>
-
 
 
 
@@ -197,7 +200,8 @@ include "layout/header.php";
             <div class="card-body">
 
                 <div class="table-responsive">
-                    <table class="table table-hover table-striped table-bordered " id="dataTable" width="100%" cellspacing="0">
+                    <table class="table table-hover table-striped table-bordered " id="dataTable" width="100%"
+                        cellspacing="0">
                         <thead>
                             <tr class="text-center">
                                 <th>TRANSAKSI</th>
@@ -224,7 +228,7 @@ include "layout/header.php";
                            FROM barang_keluar bk
                            LEFT JOIN master_barang mb ON bk.kode_barang = mb.kode_barang
                            
-                           ORDER BY bk.tanggal_keluar DESC
+                           ORDER BY bk.id DESC
                        ");
 
                             $i = 1;
@@ -239,7 +243,7 @@ include "layout/header.php";
                                 $satuan = $data['satuan'];
                                 $note = $data['note'];
                                 $transaksi = $data['transaksi'];
-                            ?>
+                                ?>
                                 <tr class="text-center">
                                     <td><?= $transaksi; ?></td>
                                     <td><?= $kode_barang; ?></td>
@@ -253,15 +257,15 @@ include "layout/header.php";
                                     <td><?= $note; ?></td>
                                     <td id="status-<?= $data['id']; ?>">
                                         <?php if ($data['status_approve'] == 'pending') { ?>
-                                              <button class="btn btn-success btn-sm"
-                                                id="action-btn-approve"
+                                            <button class="btn btn-success btn-sm" id="action-btn-approve"
                                                 onclick="fetchApprove(<?= $data['id']; ?>, 'approve')"
                                                 data-action="approve">✔️Approve</button>
-                                          <button class="btn btn-danger btn-sm action-btn-reject"
+                                            <button class="btn btn-danger btn-sm action-btn-reject"
                                                 onclick="fetchApprove(<?= $data['id']; ?>, 'reject')"
                                                 data-action="reject">❌Reject</button>
                                         <?php } else { ?>
-                                            <span class="badge <?= $data['status_approve'] == 'approved' ? 'bg-success' : 'bg-danger'; ?>">
+                                            <span
+                                                class="badge <?= $data['status_approve'] == 'approved' ? 'bg-success' : 'bg-danger'; ?>">
                                                 <?= ucfirst($data['status_approve']); ?>
                                             </span>
                                             <br>
@@ -271,65 +275,66 @@ include "layout/header.php";
 
                                     <!-- SCRIPT -->
                                     <script>
-                //                         document.querySelectorAll('.action-btn').forEach(btn => {
-                //                             btn.addEventListener('click', function() {
-                //                                 let id = this.dataset.id;
-                //                                 let action = this.dataset.action;
+                                        //                         document.querySelectorAll('.action-btn').forEach(btn => {
+                                        //                             btn.addEventListener('click', function() {
+                                        //                                 let id = this.dataset.id;
+                                        //                                 let action = this.dataset.action;
 
-                //                                 fetch('../BackEnd/approve.php', {
-                //                                         method: 'POST',
-                //                                         headers: {
-                //                                             'Content-Type': 'application/x-www-form-urlencoded'
-                //                                         },
-                //                                         body: `id=${id}&action=${action}`
-                //                                     })
-                //                                     .then(res => res.json())
-                //                                     .then(data => {
-                //                                         if (data.success) {
-                //                                             let statusCell = document.getElementById('status-' + id);
-                //                                             statusCell.innerHTML = `
-                //     <span class="badge ${data.status === 'approved' ? 'bg-success' : 'bg-danger'}">
-                //         ${data.status}
-                //     </span>
-                //     <br><small>${data.alasan}</small>
-                // `;
-                //                                         } else {
-                //                                             alert("Gagal update status");
-                //                                         }
-                //                                     })
-                //                                     .catch(err => console.error(err));
-                //                             });
-                //                         });
+                                        //                                 fetch('../BackEnd/approve', {
+                                        //                                         method: 'POST',
+                                        //                                         headers: {
+                                        //                                             'Content-Type': 'application/x-www-form-urlencoded'
+                                        //                                         },
+                                        //                                         body: `id=${id}&action=${action}`
+                                        //                                     })
+                                        //                                     .then(res => res.json())
+                                        //                                     .then(data => {
+                                        //                                         if (data.success) {
+                                        //                                             let statusCell = document.getElementById('status-' + id);
+                                        //                                             statusCell.innerHTML = `
+                                    //     <span class="badge ${data.status === 'approved' ? 'bg-success' : 'bg-danger'}">
+                                    //         ${data.status}
+                                    //     </span>
+                                    //     <br><small>${data.alasan}</small>
+                                    // `;
+                                        //                                         } else {
+                                        //                                             alert("Gagal update status");
+                                        //                                         }
+                                        //                                     })
+                                        //                                     .catch(err => console.error(err));
+                                        //                             });
+                                        //                         });
 
-                   const fetchApprove = (id, action) => {
-                                        fetch('../BackEnd/approve.php', {
+                                        const fetchApprove = (id, action) => {
+                                            fetch('../BackEnd/approve', {
                                                 method: 'POST',
                                                 headers: {
                                                     'Content-Type': 'application/x-www-form-urlencoded'
                                                 },
                                                 body: `id=${id}&action=${action}`
                                             })
-                                            .then(res => res.json())
-                                            .then(data => {
-                                                if (data.success) {
-                                                    let statusCell = document.getElementById('status-' + id);
-                                                    statusCell.innerHTML = `
+                                                .then(res => res.json())
+                                                .then(data => {
+                                                    if (data.success) {
+                                                        let statusCell = document.getElementById('status-' + id);
+                                                        statusCell.innerHTML = `
                                                     <span class="badge ${data.status === 'approved' ? 'bg-success' : 'bg-danger'}">
                                                         ${data.status}
                                                     </span>
                                                     <br><small>${data.alasan}</small>`;
-                                                } else {
-                                                    alert("Gagal update status");
-                                                }
-                                            })
-                                            .catch(err => console.error(err));
+                                                    } else {
+                                                        alert("Gagal update status");
+                                                    }
+                                                })
+                                                .catch(err => console.error(err));
                                         }
                                     </script>
 
 
-                                    <td><a href="../hasil/keluar.php?transaksi=<?= $transaksi; ?>"><button class="btn btn-primary">DETAIL</button></a></td>
+                                    <td><a href="../hasil/keluar?transaksi=<?= $transaksi; ?>"><button
+                                                class="btn btn-primary">DETAIL</button></a></td>
                                 </tr>
-                            <?php
+                                <?php
                             }
                             ?>
                         </tbody>

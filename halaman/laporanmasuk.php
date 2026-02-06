@@ -1,4 +1,5 @@
 <?php
+$page_tittle = "LAPORAN MASUK";
 $title = "Laporan Masuk";
 include 'layout/header.php';
 
@@ -23,25 +24,33 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
 
         <?php if (!isset($_GET['hideformfilter'])) { ?>
             <h3>Quick Filter</h3>
-            <a href="laporanmasuk.php?start=<?= $today; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Today</a>
-            <a href="laporanmasuk.php?start=<?= $yesterday; ?>&end=<?= $yesterday; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Yesterday</a>
-            <a href="laporanmasuk.php?start=<?= $last_week; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Last Week</a>
-            <a href="laporanmasuk.php?start=<?= $last_month; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Last Month</a>
-            <a href="laporanmasuk.php?start=<?= $last_6month; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Last 6 Month</a>
-            <a href="laporanmasuk.php?start=<?= $last_year; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit" class="btn btn-dark">Last Year</a>
-            <a href="laporanmasuk.php" class="btn btn-danger">Show All Without Filter</a>
+            <a href="laporanmasuk?start=<?= $today; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Today</a>
+            <a href="laporanmasuk?start=<?= $yesterday; ?>&end=<?= $yesterday; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Yesterday</a>
+            <a href="laporanmasuk?start=<?= $last_week; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Last Week</a>
+            <a href="laporanmasuk?start=<?= $last_month; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Last Month</a>
+            <a href="laporanmasuk?start=<?= $last_6month; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Last 6 Month</a>
+            <a href="laporanmasuk?start=<?= $last_year; ?>&end=<?= $today; ?>&hideformfilter=true&filter=Submit"
+                class="btn btn-dark">Last Year</a>
+            <a href="laporanmasuk?showAll=true&hideformfilter=true" class="btn btn-danger">Show All Without Filter</a>
 
             <br><br>
             <h3>Advance Filter</h3>
-            <form method="GET" action="laporanmasuk.php">
+            <form method="GET" action="laporanmasuk">
                 <div class="row">
                     <div class="col-md-3 form-group">
                         <label for="">Start date:</label>
-                        <input type="date" name="start" class="form-control" onclick="this.showPicker()" value="<?= isset($_GET['start']) ? $_GET['start'] : ''; ?>" required>
+                        <input type="date" name="start" class="form-control" onclick="this.showPicker()"
+                            value="<?= isset($_GET['start']) ? $_GET['start'] : ''; ?>" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <label for="">End date:</label>
-                        <input type="date" name="end" class="form-control" onclick="this.showPicker()" value="<?= isset($_GET['end']) ? $_GET['end'] : date('Y-m-d'); ?>" required>
+                        <input type="date" name="end" class="form-control" onclick="this.showPicker()"
+                            value="<?= isset($_GET['end']) ? $_GET['end'] : date('Y-m-d'); ?>" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <label for="">Supplier:</label>
@@ -65,7 +74,7 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
         <?php } ?>
 
         <?php
-        if (isset($_GET['filter'])) {
+        if (isset($_GET['filter']) || isset($_GET['showAll'])) {
             // Build query with filters
             $query = "
                 SELECT bm.transaksi, bm.kode_barang, bm.tanggal_masuk, s.nama_supplier, mb.jenis_barang, mb.nama_barang, mb.maker, mb.satuan, bm.jumlah_masuk, bm.note
@@ -98,12 +107,22 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
             $result = mysqli_query($conn, $query);
             $data_count = mysqli_num_rows($result);
 
-            $re_start = date("d F Y", strtotime($start_date));
-            $re_end = date("d F Y", strtotime($end_date));
-        ?>
+            // Display message based on filter type
+            if (isset($_GET['showAll'])) {
+                $display_message = "Menampilkan semua data barang masuk";
+            } else {
+                $re_start = date("d F Y", strtotime($start_date));
+                $re_end = date("d F Y", strtotime($end_date));
+                $display_message = "Data barang masuk dari tanggal <b>$re_start</b> sampai <b>$re_end</b>";
+            }
+            ?>
 
             <br>
-            <p>Data barang masuk dari tanggal <b><?= $re_start; ?></b> sampai <b><?= $re_end; ?></b>. Terdapat <span class="badge bg-secondary"><?= $data_count; ?> data</span></p>
+            <p><?= $display_message; ?>. Terdapat <span class="badge bg-secondary"><?= $data_count; ?> data</span></p>
+
+            <button id="exportExcelBtn" style="border-radius: 10px; margin-bottom: 10px;" class="btn btn-success">
+                <i class="fas fa-file-excel"></i> Export to Excel
+            </button>
 
             <div class="data-tables datatable-dark">
                 <table class="table table-hover table-striped table-bordered" id="dataTable" width="100%" cellspacing="0">
@@ -125,7 +144,7 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
                         <?php
                         if ($data_count > 0) {
                             while ($data = mysqli_fetch_array($result)) {
-                        ?>
+                                ?>
                                 <tr class="text-center">
                                     <td><?= $data['transaksi']; ?></td>
                                     <td><?= $data['kode_barang']; ?></td>
@@ -138,14 +157,14 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
                                     <td><?= $data['jumlah_masuk']; ?></td>
                                     <td><?= $data['note']; ?></td>
                                 </tr>
-                        <?php
+                                <?php
                             }
                         } else {
-                        ?>
+                            ?>
                             <tr>
                                 <td colspan="10" class="text-center">No data!</td>
                             </tr>
-                        <?php
+                            <?php
                         }
                         ?>
                     </tbody>
@@ -153,7 +172,7 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
             </div>
 
             <br>
-            <a href="laporanmasuk.php" class="btn btn-secondary">Clear Filter</a>
+            <a href="laporanmasuk" class="btn btn-secondary">Clear Filter</a>
 
         <?php } ?>
     </div>
@@ -171,38 +190,52 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
 <script src="../js/buttons.print.min.js"></script>
 
 <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable({
+    $(document).ready(function () {
+        // Initialize DataTable dengan buttons
+        var table = $('#dataTable').DataTable({
             dom: 'Bfrtip',
-            buttons: [{
-                    extend: 'excel',
-                    title: 'Laporan Barang Masuk'
+            buttons: [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="fas fa-file-excel"></i> Excel',
+                    title: 'Laporan Barang Masuk - PT Elastomix Indonesia',
+                    filename: 'Laporan_Barang_Masuk_' + new Date().toISOString().slice(0, 10),
+                    className: 'btn btn-success',
+                    exportOptions: {
+                        modifier: {
+                            search: 'applied',
+                            order: 'applied',
+                            page: 'all'
+                        }
+                    }
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: '<i class="fas fa-file-pdf"></i> PDF',
                     title: 'Laporan Barang Masuk',
-                    customize: function(doc) {
-                        doc.content[1].table.body.forEach(function(row) {
-                            row.forEach(function(cell) {
+                    filename: 'Laporan_Barang_Masuk_' + new Date().toISOString().slice(0, 10),
+                    orientation: 'landscape',
+                    className: 'btn btn-danger',
+                    exportOptions: {
+                        modifier: {
+                            search: 'applied',
+                            order: 'applied',
+                            page: 'all'
+                        }
+                    },
+                    customize: function (doc) {
+                        doc.content[1].table.body.forEach(function (row) {
+                            row.forEach(function (cell) {
                                 cell.alignment = 'center';
                             });
                         });
-                        doc.pageOrientation = 'landscape';
                         doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*', '*', '*', '*', '*'];
                         doc.content[1].layout = {
-                            hLineWidth: function(i) {
-                                return 0.5;
-                            },
-                            vLineWidth: function(i) {
-                                return 0.5;
-                            },
-                            hLineColor: function(i) {
-                                return '#000';
-                            },
-                            vLineColor: function(i) {
-                                return '#000';
-                            },
-                            fillColor: function(i) {
+                            hLineWidth: function (i) { return 0.5; },
+                            vLineWidth: function (i) { return 0.5; },
+                            hLineColor: function (i) { return '#000'; },
+                            vLineColor: function (i) { return '#000'; },
+                            fillColor: function (i) {
                                 return (i === 0 || i === doc.content[1].table.body.length) ? '#ccc' : null;
                             }
                         };
@@ -210,8 +243,25 @@ $last_year = date('Y-m-d', strtotime('-1 year'));
                         doc.content[1].alignment = 'center';
                     }
                 },
-                'print'
+                {
+                    extend: 'print',
+                    text: '<i class="fas fa-print"></i> Print',
+                    title: 'Laporan Barang Masuk',
+                    className: 'btn btn-info',
+                    exportOptions: {
+                        modifier: {
+                            search: 'applied',
+                            order: 'applied',
+                            page: 'all'
+                        }
+                    }
+                }
             ]
+        });
+
+        // Trigger export Excel saat tombol manual diklik
+        $('#exportExcelBtn').on('click', function () {
+            table.button(0).trigger();
         });
     });
 </script>

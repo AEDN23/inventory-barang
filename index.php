@@ -18,12 +18,8 @@ if (isset($_POST['login'])) {
     $_SESSION['id'] = $row['id'];
     $_SESSION['role'] = $row['role_name'];
 
-    // Redirect berdasarkan role
-    if ($row['role_name'] == 'admin') {
-      header("Location: admin/index");
-    } elseif ($row['role_name'] == 'user') {
-      header("Location: user/index");
-    }
+    // Redirect semua role ke folder halaman
+    header("Location: halaman/index");
     exit();
   } else {
     $error = "Username atau password salah!";
@@ -41,7 +37,8 @@ if (isset($_POST['login'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LOGIN INVENTORY | ELASTOMIX</title>
   <link href="assets/img/images.jpg" rel="icon">
-  <link href="css/bootstrap@5.3.3.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="css/bootstrap@5.3.3.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link href="css/styles.css" rel="stylesheet" />
   <link href="css/dataTables.bootstrap4.min.css" rel="stylesheet" crossorigin="anonymous" />
   <script src="js/jquery-3.6.0.min.js"></script>
@@ -165,6 +162,8 @@ if (isset($_POST['login'])) {
   <script src="js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
   <script src="js/dataTables.bootstrap4.min.js" crossorigin="anonymous"></script>
   <script src="assets/demo/datatables-demo.js"></script>
-  <script src="js/bootstrap.bundle2.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/bootstrap.bundle2.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
 
 </html>

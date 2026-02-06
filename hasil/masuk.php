@@ -47,7 +47,7 @@ if (!$result) {
     <div class="container">
         <h2 class="text-center">Data Barang</h2>
         <ol class="breadcrumb mb-4">
-            <li class="breadcrumb-item"><a href="../admin/masuk">Halaman awal</a></li>
+            <li class="breadcrumb-item"><a href="../halaman/masuk">Halaman awal</a></li>
             <li class="breadcrumb-item active">Import Dokumen</li>
         </ol>
 
@@ -95,46 +95,46 @@ if (!$result) {
     </div>
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#dataTable').DataTable({
                 dom: 'Bfrtip',
                 buttons: [{
-                        extend: 'excel',
-                        title: 'Barang Masuk'
-                    },
-                    {
-                        extend: 'pdf',
-                        title: 'Barang Keluar',
-                        customize: function(doc) {
-                            doc.content[1].table.body.forEach(function(row) {
-                                row.forEach(function(cell) {
-                                    cell.alignment = 'center';
-                                });
+                    extend: 'excel',
+                    title: 'Barang Masuk'
+                },
+                {
+                    extend: 'pdf',
+                    title: 'Barang Keluar',
+                    customize: function (doc) {
+                        doc.content[1].table.body.forEach(function (row) {
+                            row.forEach(function (cell) {
+                                cell.alignment = 'center';
                             });
-                            doc.pageOrientation = 'landscape';
-                            doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*', '*', '*', '*'];
-                            doc.content[1].layout = {
-                                hLineWidth: function(i) {
-                                    return 0.5;
-                                },
-                                vLineWidth: function(i) {
-                                    return 0.5;
-                                },
-                                hLineColor: function(i) {
-                                    return '#000';
-                                },
-                                vLineColor: function(i) {
-                                    return '#000';
-                                },
-                                fillColor: function(i) {
-                                    return (i === 0 || i === doc.content[1].table.body.length) ? '#ccc' : null;
-                                }
-                            };
-                            // Tambahkan pengaturan agar tabel berada di tengah halaman
-                            doc.content[1].margin = [0, 0, 0, 0]; // Hapus margin bawaan tabel
-                            doc.content[1].alignment = 'center'; // Rata tengah seluruh tabel
-                        }
-                    },
+                        });
+                        doc.pageOrientation = 'landscape';
+                        doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*', '*', '*', '*'];
+                        doc.content[1].layout = {
+                            hLineWidth: function (i) {
+                                return 0.5;
+                            },
+                            vLineWidth: function (i) {
+                                return 0.5;
+                            },
+                            hLineColor: function (i) {
+                                return '#000';
+                            },
+                            vLineColor: function (i) {
+                                return '#000';
+                            },
+                            fillColor: function (i) {
+                                return (i === 0 || i === doc.content[1].table.body.length) ? '#ccc' : null;
+                            }
+                        };
+                        // Tambahkan pengaturan agar tabel berada di tengah halaman
+                        doc.content[1].margin = [0, 0, 0, 0]; // Hapus margin bawaan tabel
+                        doc.content[1].alignment = 'center'; // Rata tengah seluruh tabel
+                    }
+                },
                     'print'
                 ]
             });

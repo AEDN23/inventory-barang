@@ -28,8 +28,7 @@ include "layout/header.php";
 
                     <!-- Modal Body -->
                     <div class="modal-body">
-                        <form id="dynamicForm" action="../BackEnd/function.php" method="POST"
-                            enctype="multipart/form-data">
+                        <form id="dynamicForm" action="../BackEnd/function" method="POST" enctype="multipart/form-data">
                             <div id="formInputs">
                                 <div class="form-group mb-3 d-flex">
                                     <input type="text" name="kodebarang[]" placeholder="Nama barang"
@@ -116,7 +115,7 @@ include "layout/header.php";
                         </thead>
                         <tbody>
                             <?php
-                            $ambilsemuastock = mysqli_query($conn, "SELECT * FROM  master_barang");
+                            $ambilsemuastock = mysqli_query($conn, "SELECT * FROM master_barang ORDER BY created_at ASC");
                             $i = 1;
                             while ($data = mysqli_fetch_array($ambilsemuastock)) {
                                 $jenisBarang = $data['jenis_barang'];
@@ -183,7 +182,7 @@ include "layout/header.php";
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="../BackEnd/function.php" method="POST" enctype="multipart/form-data">
+                    <form action="../BackEnd/function" method="POST" enctype="multipart/form-data">
                         <input type="hidden" id="editKodeBarangHidden" name="kode_barang_old"
                             value="<?= $kode_barang; ?>" />
                         <!-- Untuk kode lama -->
@@ -262,7 +261,7 @@ include "layout/header.php";
                     </p>
                 </div>
                 <div class="modal-footer">
-                    <form action="../BackEnd/function.php" method="POST">
+                    <form action="../BackEnd/function" method="POST">
                         <input type="hidden" id="deleteKodeBarangInput" name="kode_barang" />
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                             Batal

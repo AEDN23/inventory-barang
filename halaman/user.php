@@ -194,7 +194,7 @@ if (isset($_POST['addnewuser'])) {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="editForm" action="../BackEnd/function.php" method="POST">
+                <form id="editForm" action="../BackEnd/function" method="POST">
                     <input type="hidden" name="original_username" id="editOriginalUsername">
                     <div class="form-group mb-3">
                         <label for="editUsername">Username</label>

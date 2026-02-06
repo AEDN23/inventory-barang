@@ -84,6 +84,11 @@ require "../BackEnd/check_session.php";
                     ?>
                 </ul>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../logout.php" title="Logout">
+                    <i class='bx bx-log-out'></i>
+                </a>
+            </li>
         </ul>
 
     </nav>
@@ -100,19 +105,24 @@ require "../BackEnd/check_session.php";
                             <div class="sb-nav-link-icon"><i class="bi bi-bar-chart"></i></div>
                             Dashboard
                         </a>
-                        <div class="sb-sidenav-menu-heading" style="margin-top: -10px; ">Master Data</div>
-                        <a class="nav-link" href="<?= site_url(); ?>/halaman/databarang" style="margin-top:-10px; ">
-                            <div class="sb-nav-link-icon"><i class="bi bi-clipboard-data"></i></div>
-                            Data Barang
-                        </a>
-                        <a class="nav-link" href="<?= site_url(); ?>/halaman/user" style="margin-top:-10px; ">
-                            <div class="sb-nav-link-icon"><i class="bi bi-people"></i></div>
-                            User
-                        </a>
-                        <a class="nav-link" href="<?= site_url(); ?>/halaman/supplier" style="margin-top:-10px; ">
-                            <div class="sb-nav-link-icon"><i class="bi bi-card-checklist"></i></div>
-                            Supplier
-                        </a>
+
+
+
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] != 'user'): ?>
+                            <div class="sb-sidenav-menu-heading" style="margin-top: -10px; ">Master Data</div>
+                            <a class="nav-link" href="<?= site_url(); ?>/halaman/databarang" style="margin-top:-10px; ">
+                                <div class="sb-nav-link-icon"><i class="bi bi-clipboard-data"></i></div>
+                                Data Barang
+                            </a>
+                            <a class="nav-link" href="<?= site_url(); ?>/halaman/user" style="margin-top:-10px; ">
+                                <div class="sb-nav-link-icon"><i class="bi bi-people"></i></div>
+                                User
+                            </a>
+                            <a class="nav-link" href="<?= site_url(); ?>/halaman/supplier" style="margin-top:-10px; ">
+                                <div class="sb-nav-link-icon"><i class="bi bi-card-checklist"></i></div>
+                                Supplier
+                            </a>
+                        <?php endif; ?>
 
                         <div class="sb-sidenav-menu-heading">MANAGEMEN BARANG</div>
                         <a class="nav-link" href="<?= site_url(); ?>/halaman/masuk" style="margin-top:-10px; ">
@@ -125,34 +135,26 @@ require "../BackEnd/check_session.php";
                         </a>
 
                         <div class="sb-sidenav-menu-heading">LAPORAN BARANG</div>
-                        <a class="nav-link" href="laporanmasuk" style="margin-top:-10px; ">
+                        <a class="nav-link <?= ($page_tittle == 'LAPORAN MASUK') ? 'active' : ''; ?>"
+                            href="laporanmasuk" style="margin-top:-10px; ">
                             <div class="sb-nav-link-icon"><i class="bi bi-graph-up"></i></div>
                             Laporan Item Masuk
                         </a>
-                        <a class="nav-link" href="laporankeluar" style="margin-top:-10px; ">
-                            <i class="bi bi-graph-down"></i>
-                            <div class="sb-nav-link-icon"></div>
+
+                        <a class="nav-link <?= ($page_tittle == 'LAPORAN KELUAR') ? 'active' : ''; ?>"
+                            href="laporankeluar" style="margin-top:-10px; ">
+                            <div class="sb-nav-link-icon"><i class="bi bi-graph-down"></i></div>
                             Laporan Item Keluar
                         </a>
-                        <a class="nav-link" href="laporan_stok" style="margin-top:-10px; ">
-                            <i class="bi bi-graph-down"></i>
-                            <div class="sb-nav-link-icon"></div>
+
+                        <a class="nav-link <?= ($page_tittle == 'LAPORAN STOK') ? 'active' : ''; ?>" href="laporan_stok"
+                            style="margin-top:-10px; ">
+                            <div class="sb-nav-link-icon"><i class="bi bi-graph-down"></i></div>
                             Laporan Stok
                         </a>
 
-                        <div class="sb-sidenav-menu-heading">LOGOUT</div>
-                        <a class="nav-link" href="../logout.php" style="margin-top:-10px;">
-                            <i class='bx bx-log-out bx-spin'></i>
-                            <div class="sb-nav-link-icon"></div>
-                            Logout
-                        </a>
                     </div>
                 </div>
-                <div class="sb-sidenav-footer">
-
-
-                </div>
-            </nav>
             </nav>
         </div>
         <div id="layoutSidenav_content">

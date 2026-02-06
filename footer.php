@@ -1,10 +1,3 @@
-<footer class="py-2 bg-dark text-light mt-auto">
-    <div class="container-fluid px-4">
-        <div class="d-flex align-items-center justify-content-between small">
-            <div class="text-muted">&copy; PT Elastomix Indonesia | PGA & IT DEPT.</div>
-        </div>
-    </div>
-</footer>
 </div>
 </div>
 <script src="../js/all.min2.js" crossorigin="anonymous"></script>

@@ -19,12 +19,8 @@ if (mysqli_num_rows($query) != 0) {
     $_SESSION['id'] = $row['id'];
     $_SESSION['role'] = $row['role_name'];
 
-    // Pastikan redirect berdasarkan role
-    if ($row['role_name'] == 'admin') {
-        header('Location: '   . 'admin/index.php');
-    } elseif ($row['role_name'] == 'user') {
-        header('Location: ' . 'user/index.php');
-    }
+    // Redirect semua role ke folder halaman
+    header('Location: halaman/index');
     exit();
 } else {
     // Jika login gagal

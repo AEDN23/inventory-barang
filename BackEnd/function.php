@@ -18,7 +18,7 @@ if (isset($_POST['addnewbarang'])) {
     $maker = $_POST['maker'];
     $errors = [];
 
-    $targetDir = "../admin/upload/";
+    $targetDir = "../halaman/upload/";
 
     foreach ($kodebarang as $i => $kode) {
         $kode = strtoupper(mysqli_real_escape_string($conn, $kode));
@@ -65,11 +65,11 @@ if (isset($_POST['addnewbarang'])) {
     if (!empty($errors)) {
         session_start();
         $_SESSION['errors'] = $errors;
-        echo "<script>alert('Terjadi kesalahan.'); window.location.href='../admin/databarang';</script>";
+        echo "<script>alert('Terjadi kesalahan.'); window.location.href='../halaman/databarang';</script>";
         exit();
     }
 
-    echo "<script>alert('Barang berhasil ditambahkan!'); window.location.href='../admin/databarang';</script>";
+    echo "<script>alert('Barang berhasil ditambahkan!'); window.location.href='../halaman/databarang';</script>";
     exit();
 }
 
@@ -113,11 +113,7 @@ if (isset($_POST['addnewbarangmasuk'])) {
 
     // Redirect to appropriate page after form submission
     session_start(); // Ensure session is started
-    if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') {
-        echo "<script>alert('Barang berhasil ditambahkan!'); window.location.href='../admin/masuk';</script>";
-    } else {
-        echo "<script>alert('Barang berhasil ditambahkan!'); window.location.href='../user/masuk';</script>";
-    }
+    echo "<script>alert('Barang berhasil ditambahkan!'); window.location.href='../halaman/masuk';</script>";
     exit();
 }
 
@@ -146,7 +142,7 @@ if (isset($_POST['update_barang'])) {
         $fotoTmp = $_FILES['foto']['tmp_name'];
         $fotoSize = $_FILES['foto']['size'];
         $fotoError = $_FILES['foto']['error'];
-        $targetDir = "../admin/upload/";
+        $targetDir = "../halaman/upload/";
 
         // Cek apakah file adalah gambar
         $fileType = strtolower(pathinfo($foto, PATHINFO_EXTENSION));
@@ -155,12 +151,12 @@ if (isset($_POST['update_barang'])) {
 
         // Validasi jenis dan ukuran gambar
         if (getimagesize($fotoTmp) === false) {
-            echo "<script>alert('File is not an image.'); window.location.href='../admin/databarang';</script>";
+            echo "<script>alert('File is not an image.'); window.location.href='../halaman/databarang';</script>";
             exit();
         }
 
         if ($fotoSize > 5000000) {
-            echo "<script>alert('File is too large.'); window.location.href='../admin/databarang';</script>";
+            echo "<script>alert('File is too large.'); window.location.href='../halaman/databarang';</script>";
             exit();
         }
 
@@ -169,7 +165,7 @@ if (isset($_POST['update_barang'])) {
             // Jika upload berhasil, simpan foto baru
             $fotoDB = $newFileName;
         } else {
-            echo "<script>alert('Error uploading file.'); window.location.href='../admin/databarang';</script>";
+            echo "<script>alert('Error uploading file.'); window.location.href='../halaman/databarang';</script>";
             exit();
         }
     } else {
@@ -190,9 +186,9 @@ if (isset($_POST['update_barang'])) {
     WHERE kode_barang = '$kode_barang_old'";
 
     if (mysqli_query($conn, $query)) {
-        echo "<script>alert('Barang berhasil di edit!'); window.location.href='../admin/databarang';</script>";
+        echo "<script>alert('Barang berhasil di edit!'); window.location.href='../halaman/databarang';</script>";
     } else {
-        echo "<script>alert('Gagal mengedit barang.'); window.location.href='../admin/databarang';</script>";
+        echo "<script>alert('Gagal mengedit barang.'); window.location.href='../halaman/databarang';</script>";
     }
     exit();
 }
@@ -206,7 +202,7 @@ if (isset($_POST['delete_barang'])) {
 
     $query = "DELETE FROM master_barang WHERE kode_barang = '$kode_barang'";
     if (mysqli_query($conn, $query)) {
-        echo "<script>alert('Barang berhasil dihapus!'); window.location.href='../admin/databarang';</script>";
+        echo "<script>alert('Barang berhasil dihapus!'); window.location.href='../halaman/databarang';</script>";
     } else {
         echo "<script>
       alert('Gagal hapus barang');
@@ -247,11 +243,7 @@ if (isset($_POST['addbarangkeluar'])) {
     }
 
     // Redirect setelah berhasil menyimpan
-    if ($_SESSION['role'] == 'admin') {
-        echo "<script>alert('Barang keluar ditambahkan!'); window.location.href='../admin/keluar';</script>";
-    } else {
-        echo "<script>alert('Barang keluar ditambahkan!'); window.location.href='../user/keluar';</script>";
-    }
+    echo "<script>alert('Barang keluar ditambahkan!'); window.location.href='../halaman/keluar';</script>";
     exit();
 }
 
@@ -271,7 +263,7 @@ if (isset($_POST['approveBarangKeluar'])) {
         mysqli_query($conn, $updateQuery);
 
         // Redirect kembali ke halaman persetujuan
-        header("Location: ../admin/keluar");
+        header("Location: ../halaman/keluar");
         exit();
     } else {
         echo "Error: " . mysqli_error($conn);
@@ -314,7 +306,7 @@ if (isset($_POST['update_user'])) {
     error_log("Query: " . $query);
 
     if (mysqli_query($conn, $query)) {
-        echo "<script>alert('User berhasil diupdate!'); window.location.href='../admin/user';</script>";
+        echo "<script>alert('User berhasil diupdate!'); window.location.href='../halaman/user';</script>";
     } else {
         error_log("MySQL Error: " . mysqli_error($conn));
         echo "<script>alert('Terjadi kesalahan saat mengupdate user.'); window.history.back();</script>";
@@ -359,6 +351,6 @@ if (isset($_POST['addnewsupplier'])) {
         }
     }
 
-    echo "<script>alert('Semua supplier berhasil ditambahkan!'); window.location.href='../admin/supplier';</script>";
+    echo "<script>alert('Semua supplier berhasil ditambahkan!'); window.location.href='../halaman/supplier';</script>";
     exit();
 }

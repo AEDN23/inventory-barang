@@ -8,11 +8,18 @@ include "layout/header.php";
     <div class="container-fluid">
         <h1 class="mt-4">Data Masuk</h1>
 
-        <!-- Button modal form tambah data barang -->
-        <button type="button" style="border-radius: 10px;" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModal">Tambah Masuk Barang</button>
+
+        <?php if (isset($_SESSION['role']) && $_SESSION['role'] != 'user'): ?>
+            <!-- Button modal form tambah data barang -->
+            <button type="button" style="border-radius: 10px;" class="btn btn-info" data-bs-toggle="modal"
+                data-bs-target="#exampleModal">Tambah Masuk Barang</button>
+            <?php
+        endif; ?>
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
+
 
                     <!-- HEADER -->
                     <div class="modal-header bg-success">
@@ -23,9 +30,10 @@ include "layout/header.php";
 
                     <!-- Modal Body -->
                     <div class="modal-body">
-                        <form id="dynamicForm" action="../BackEnd/function.php" method="POST">
+                        <form id="dynamicForm" action="../BackEnd/function" method="POST">
                             <div class="form-group mb-3 d-flex">
-                                <input type="date" name="tanggal" placeholder="Tanggal Barang Masuk" class="form-control me-2" onclick="this.showPicker()" value="<?= date('Y-m-d'); ?>">
+                                <input type="date" name="tanggal" placeholder="Tanggal Barang Masuk"
+                                    class="form-control me-2" onclick="this.showPicker()" value="<?= date('Y-m-d'); ?>">
                                 <!-- <input type="text" name="supplier" placeholder="Supplier" class="form-control me-2" required> -->
                                 <select name="supplier" class="form-control me-2" required="true">
                                     <option value="" hidden>Supplier</option>
@@ -50,10 +58,12 @@ include "layout/header.php";
                                 $masterBarang = mysqli_fetch_all($result, MYSQLI_ASSOC);
                                 ?>
                                 <div class="form-group mb-3 d-flex">
-                                    <select name="kodebarang[]" class="form-control me-2" onchange="fetchBarangData(this)" required>
+                                    <select name="kodebarang[]" class="form-control me-2"
+                                        onchange="fetchBarangData(this)" required>
                                         <option value="" hidden>Nama barang</option>
                                         <?php foreach ($masterBarang as $barang): ?>
-                                            <option value="<?= $barang['kode_barang'] ?>"><?= $barang['kode_barang'] ?></option>
+                                            <option value="<?= $barang['kode_barang'] ?>"><?= $barang['kode_barang'] ?>
+                                            </option>
                                         <?php endforeach; ?>
                                     </select>
                                     <select name="jenisbarang[]" class="form-control me-2 jenisbarang">
@@ -68,7 +78,8 @@ include "layout/header.php";
                                     <select name="maker[]" class="form-control me-2 maker">
                                         <option value="">Maker</option>
                                     </select>
-                                    <input type="number" name="jumlah[]" placeholder="Jumlah barang" class="form-control me-2" required>
+                                    <input type="number" name="jumlah[]" placeholder="Jumlah barang"
+                                        class="form-control me-2" required>
 
                                 </div>
                             </div>
@@ -80,9 +91,9 @@ include "layout/header.php";
                                     // Check jika ada kode barang yang dipilih
                                     if (kodeBarang) {
                                         var xhr = new XMLHttpRequest();
-                                        xhr.open("POST", "../BackEnd/get_barang.php", true);
+                                        xhr.open("POST", "../BackEnd/get_barang", true);
                                         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-                                        xhr.onreadystatechange = function() {
+                                        xhr.onreadystatechange = function () {
                                             if (xhr.readyState === 4 && xhr.status === 200) {
                                                 var response = JSON.parse(xhr.responseText);
 
@@ -117,7 +128,7 @@ include "layout/header.php";
         </div>
 
         <script>
-            document.getElementById('dynamicForm').addEventListener('submit', function(event) {
+            document.getElementById('dynamicForm').addEventListener('submit', function (event) {
                 let isValid = true;
 
                 const inputs = document.querySelectorAll('#formInputs input, #formInputs select');
@@ -137,7 +148,7 @@ include "layout/header.php";
 
 
             // Tambah Barang
-            document.getElementById('addButton').addEventListener('click', function() {
+            document.getElementById('addButton').addEventListener('click', function () {
                 const formInputs = document.getElementById('formInputs');
                 const newInputGroup = document.createElement('div');
                 newInputGroup.className = 'form-group mb-3 d-flex';
@@ -172,7 +183,7 @@ include "layout/header.php";
             });
 
             // Hapus Item form
-            document.querySelector('.btn-danger').addEventListener('click', function() {
+            document.querySelector('.btn-danger').addEventListener('click', function () {
                 const formInputs = document.getElementById('formInputs');
                 const inputGroups = formInputs.getElementsByClassName('form-group mb-3');
 
@@ -185,9 +196,6 @@ include "layout/header.php";
             });
         </script>
 
-        <!-- tombol untuk export -->
-        <a href="../Export/exportmasuk" style="color: white; text-decoration: none;"> <button style="border-radius: 10px;" class="btn btn-success">Ekspor Dokument</button></a>
-        <!-- tombol untuk export selesai-->
 
 
 
@@ -199,7 +207,8 @@ include "layout/header.php";
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-hover table-striped table-bordered " id="dataTable" width="100%" cellspacing="0">
+                    <table class="table table-hover table-striped table-bordered " id="dataTable" width="100%"
+                        cellspacing="0">
                         <thead>
                             <tr class="text-center">
                                 <th>TRANSAKSI</th>
@@ -223,7 +232,7 @@ include "layout/header.php";
                                     FROM barang_masuk bm
                                     LEFT JOIN master_barang mb ON bm.kode_barang = mb.kode_barang
                                     LEFT JOIN supplier s ON bm.supplier_id = s.id
-                                    ORDER BY bm.tanggal_masuk DESC
+                                    ORDER BY bm.id_masuk DESC
                                     ");
 
                             $i = 1;
@@ -238,7 +247,7 @@ include "layout/header.php";
                                 $satuan = $data['satuan'];
                                 $qty = $data['jumlah_masuk'];
                                 $note = $data['note'];
-                            ?>
+                                ?>
                                 <tr class="text-center">
                                     <td><?= $transaksi; ?></td>
                                     <td><?= $kodebarang; ?></td>
@@ -251,13 +260,14 @@ include "layout/header.php";
                                     <td><?= $qty; ?></td>
                                     <td><?= $note; ?></td>
 
-                                    <td><a href="../hasil/masuk.php?transaksi=<?= $transaksi; ?>"><button class="btn btn-primary">DETAIL</button></a></td>
+                                    <td><a href="../hasil/masuk?transaksi=<?= $transaksi; ?>"><button
+                                                class="btn btn-primary">DETAIL</button></a></td>
 
 
 
 
                                 </tr>
-                            <?php
+                                <?php
                             }
                             ?>
                         </tbody>

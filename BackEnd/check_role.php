@@ -26,7 +26,7 @@ if (!isset($_SESSION['id']) || !isset($_SESSION['role'])) {
 }
 
 if ($_SESSION['role'] !== 'admin') {
-    header("Location: ../user/index");
+    header("Location: ../halaman/index");
     exit();
 }
 

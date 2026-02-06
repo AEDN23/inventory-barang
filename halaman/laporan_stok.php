@@ -1,4 +1,6 @@
 <?php
+
+$page_tittle = "LAPORAN STOK";
 $title = "Laporan Stok | Elastomix";
 include "layout/header.php";
 ?>
